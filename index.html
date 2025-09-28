@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>破壊台数計算ツール</title>
+</head>
+<body>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  label { display: block; margin: 8px 0 4px; }
+  input { width: 200px; padding: 4px; }
+  button { margin-top: 10px; padding: 6px 12px; }
+  #result { margin-top: 15px; font-weight: bold; font-size: 1.2em; }
+</style>
+
+<h2>破壊台数計算ツール</h2>
+
+<label>自分の出撃数:</label>
+<input type="number" id="myUnits" value="220">
+
+<label>自分のユニットレベル:</label>
+<input type="number" id="myLevel" value="103">
+
+<label>相手の出撃数:</label>
+<input type="number" id="enemyUnits" value="300">
+
+<label>相手のユニットレベル:</label>
+<input type="number" id="enemyLevel" value="103">
+
+<br>
+<button onclick="calculate()">計算する</button>
+
+<div id="result"></div>
+
+<script>
+function calculate() {
+    let myUnits = parseFloat(document.getElementById('myUnits').value);
+    let myLevel = parseFloat(document.getElementById('myLevel').value);
+    let enemyUnits = parseFloat(document.getElementById('enemyUnits').value);
+    let enemyLevel = parseFloat(document.getElementById('enemyLevel').value);
+
+    let destroyed = enemyUnits * 0.283 * (myUnits / enemyUnits) * Math.pow(0.5, (enemyLevel - myLevel));
+    document.getElementById('result').innerText = "破壊台数: " + destroyed.toFixed(2);
+}
+</script>
+
+</body>
+</html>
